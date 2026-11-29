@@ -4,6 +4,17 @@ The CakeML project: https://cakeml.org
 CakeML is a verified implementation of a significant subset of
 Standard ML.
 
+About this fork's `otknl-export` branch
+--------------------------------------
+
+This branch builds the Pancake languages' syntax and semantics
+(`panLang`, `panSem`, `crepLang`, `crepSem`, `pan_to_crep` and their
+ancestors) with HOL4's OpenTheory proof-logging kernel, using the
+`otknl-export` branch of https://github.com/emberian/HOL, and exports
+them as OpenTheory articles that an independent checker can replay.
+It is based on CakeML commit ac654a0a3; each change on it is meant to
+be upstreamable.
+
 The source and proofs for CakeML are developed in the [HOL4 theorem
 prover](http://hol-theorem-prover.org). We use the latest master
 version of [HOL4](https://github.com/HOL-Theorem-Prover/HOL), which we
