@@ -12,3 +12,11 @@ README.md: $(CAKEMLDIR)/developers/readme_gen readmePrefix $(patsubst %,%readmeP
 ifdef POLY
 HOLHEAP = $(CAKEMLDIR)/misc/cakeml-heap
 endif
+
+# Under the OpenTheory proof-logging kernel (bin/build --otknl), `Holmake artfiles`
+# writes the article <thy>.ot.art of every theory here; `Holmake <thy>.ot.art` writes one.
+ifeq ($(KERNELID),otknl)
+ARTFILES = $(patsubst %Script.sml,%.ot.art,$(wildcard *Script.sml))
+artfiles: $(ARTFILES)
+.PHONY: artfiles
+endif

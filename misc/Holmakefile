@@ -17,3 +17,11 @@ all: cakeml-heap
 cakeml-heap: preamble.uo
 	$(HOLDIR)/bin/hol buildheap -o $@ $<
 endif
+
+# Under the OpenTheory proof-logging kernel (bin/build --otknl), `Holmake artfiles`
+# writes the article <thy>.ot.art of every theory here; `Holmake <thy>.ot.art` writes one.
+ifeq ($(KERNELID),otknl)
+ARTFILES = $(patsubst %Script.sml,%.ot.art,$(wildcard *Script.sml))
+artfiles: $(ARTFILES)
+.PHONY: artfiles
+endif

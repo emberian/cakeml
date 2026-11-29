@@ -15,6 +15,14 @@ them as OpenTheory articles that an independent checker can replay.
 It is based on CakeML commit ac654a0a3; each change on it is meant to
 be upstreamable.
 
+To export: build HOL4 with `bin/build --otknl`, build the theories as usual,
+then run `Holmake <thy>.ot.art` (or `Holmake artfiles` for a whole directory)
+in each directory of the ancestor closure. The directories that need it have an
+`artfiles` rule under `ifeq ($(KERNELID),otknl)` in their Holmakefile: the
+Pancake languages and semantics, their ancestors in `misc`, `basis/pure`,
+`semantics`, `compiler/encoders/asm` and `compiler/backend`, and the Candle
+kernel's syntax, semantics and monadic implementation under `candle`.
+
 The source and proofs for CakeML are developed in the [HOL4 theorem
 prover](http://hol-theorem-prover.org). We use the latest master
 version of [HOL4](https://github.com/HOL-Theorem-Prover/HOL), which we
